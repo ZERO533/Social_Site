@@ -1,0 +1,37 @@
+                                                       
+  <!DOCTYPE html>                                       
+  <html lang="en">                                      
+  <head>                                                
+      <meta charset="UTF-8">                            
+      <meta name="viewport" content="width=device-width,
+  initial-scale=1.0">                                   
+      <title>{{ user_obj.username }}'s Profile</title>  
+  </head>                                               
+  <body>                                                
+      <h1>{{ user_obj.username }}'s Profile</h1>        
+                                                        
+      <h2>Bio</h2>
+      <p>                                               
+          {% if profile.bio %}                          
+              {{ profile.bio }}                         
+          {% else %}                                    
+              No bio added yet.                         
+          {% endif %}                                   
+      </p>                                              
+                                                        
+      <h2>Profile Picture</h2>                          
+      {% if profile.profile_picture %}                  
+          <img src="{{ profile.profile_picture.url }}"  
+  alt="{{ user_obj.username }} profile picture"         
+  width="200">                                          
+      {% else %}                                        
+          <p>No profile picture uploaded.</p>           
+      {% endif %}                                       
+                                                        
+      {% if request.user == user_obj %}                 
+          <p>                                           
+              <a href="#">Edit Profile</a>              
+          </p>                                          
+      {% endif %}                                       
+  </body>                                               
+  </html>    
